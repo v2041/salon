@@ -28,7 +28,7 @@ public static class Endpoint
             return Results.ValidationProblem(errors);
         }
 
-        if (await db.Offerings.AnyAsync(o => EF.Functions.ILike(o.Title, request.Title), token))
+        if (await db.Offerings.AnyAsync(o => EF.Functions.ILike(o.Title, request.Title) && o.IsActive, token))
             return Results.Problem(
                 statusCode: StatusCodes.Status409Conflict,
                 title: "Ошибка бизнес-логики",
