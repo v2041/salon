@@ -1,4 +1,8 @@
 using Domain.Entities;
+using Domain.Entities.Appointments;
+using Domain.Entities.Offerings;
+using Domain.Entities.Schedules;
+using Domain.Entities.Users;
 using Domain.Enums;
 using Domain.ValueObjects;
 using Infrastructure.Data;

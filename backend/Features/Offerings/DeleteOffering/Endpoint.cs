@@ -15,15 +15,8 @@ public static class Endpoint
     {
         var validationResult = await validator.ValidateAsync(request, token);
         if (!validationResult.IsValid)
-        {
-            var errors = validationResult.Errors
-                .GroupBy(e => e.PropertyName)
-                .ToDictionary(
-                    g => g.Key,
-                    g => g.Select(e => e.ErrorMessage).ToArray()
-                );
-            return Results.ValidationProblem(errors);
-        }
+            return Results.ValidationProblem(validationResult.ToDictionary());
+        
         var offering = await db.Offerings.FirstOrDefaultAsync(o => o.Id == request.Id, token);
         if (offering == null) return Results.NotFound();
         offering.Remove();

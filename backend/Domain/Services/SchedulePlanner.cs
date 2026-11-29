@@ -1,4 +1,5 @@
 using Domain.Entities;
+using Domain.Entities.Schedules;
 using Domain.Enums;
 
 namespace Domain.Services;

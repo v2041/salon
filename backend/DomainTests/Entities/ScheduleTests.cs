@@ -1,4 +1,6 @@
 using Domain.Entities;
+using Domain.Entities.Appointments;
+using Domain.Entities.Schedules;
 using Domain.Enums;
 using Domain.Exceptions;
 using Domain.ValueObjects;

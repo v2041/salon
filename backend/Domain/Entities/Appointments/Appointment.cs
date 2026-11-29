@@ -1,10 +1,11 @@
 using System.Linq.Expressions;
+using Domain.Entities.Offerings;
+using Domain.Entities.Schedules;
 using Domain.Enums;
 using Domain.Exceptions;
-using Domain.Services;
 using Domain.ValueObjects;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Appointments;
 
 public class Appointment
 {

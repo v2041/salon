@@ -1,4 +1,6 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Appointments;
+using Domain.Entities.Users;
 using Domain.Enums;
 using FluentValidation;
 using Infrastructure.Data;

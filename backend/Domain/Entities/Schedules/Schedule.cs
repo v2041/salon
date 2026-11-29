@@ -1,9 +1,10 @@
+using Domain.Entities.Appointments;
 using Domain.Enums;
 using Domain.Exceptions;
 using Domain.Services;
 using Domain.ValueObjects;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Schedules;
 
 public class Schedule
 {

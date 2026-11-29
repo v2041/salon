@@ -2,7 +2,7 @@
 using Domain.Exceptions;
 using Domain.ValueObjects;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Users;
 
 public class User
 {

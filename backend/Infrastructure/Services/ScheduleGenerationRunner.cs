@@ -1,4 +1,5 @@
 using Domain.Entities;
+using Domain.Entities.Schedules;
 using Domain.Services;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;

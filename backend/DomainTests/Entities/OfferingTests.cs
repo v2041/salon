@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Offerings;
 using Domain.Enums;
 using Domain.Exceptions;
 using Domain.ValueObjects;

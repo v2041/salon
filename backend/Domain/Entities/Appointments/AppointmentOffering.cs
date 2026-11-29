@@ -1,7 +1,6 @@
-﻿using Domain.Exceptions;
-using Domain.ValueObjects;
+﻿using Domain.ValueObjects;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Appointments;
 
 public class AppointmentOffering
 {

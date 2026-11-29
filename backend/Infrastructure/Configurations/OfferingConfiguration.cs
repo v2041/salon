@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Offerings;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

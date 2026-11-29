@@ -1,8 +1,9 @@
-﻿using Domain.Enums;
+﻿using Domain.Abstractions;
+using Domain.Enums;
 using Domain.Exceptions;
 using Domain.ValueObjects;
 
-namespace Domain.Entities;
+namespace Domain.Entities.Offerings;
 
 public class Offering
 {
@@ -40,40 +41,43 @@ public class Offering
     public bool IsActive { get; private set; }
     public Category Category { get; private set; }
 
-    public static Offering Create(Money price, string title, string description, TimeSpan duration, Category category)
+    public static Result<Offering> Create(Money price, string title, string description, TimeSpan duration, Category category)
     {
         if (duration <= TimeSpan.FromMinutes(MIN_DURATION_MINUTES))
-            throw new BusinessException($"Минимальная длительность услуги - {MIN_DURATION_MINUTES} минут.");
+            return OfferingErrors.SmallDuration;
         if (string.IsNullOrWhiteSpace(title))
-            throw new BusinessException("Название не должно быть пустым.");
+            return OfferingErrors.EmptyTitle;
         if (string.IsNullOrWhiteSpace(description))
-            throw new BusinessException("Описание не должно быть пустым.");
+            return OfferingErrors.EmptyDescription;
         if (title.Length > MAX_TITLE_LENGTH)
-            throw new BusinessException("Название слишком длинное.");
+            return OfferingErrors.LongTitle;
         return new Offering(Guid.NewGuid(), price, title, description, duration, true, category);
     }
 
-    public void ChangeTitle(string newTitle)
+    public Result ChangeTitle(string newTitle)
     {
-        if (newTitle.Length > MAX_TITLE_LENGTH)
-            throw new BusinessException("Название слишком длинное.");
         if (string.IsNullOrWhiteSpace(newTitle))
-            throw new BusinessException("Название не должно быть пустым.");
+            return OfferingErrors.EmptyTitle;
+        if (newTitle.Length > MAX_TITLE_LENGTH)
+            return OfferingErrors.LongTitle;
         Title = newTitle;
+        return Result.Success;
     }
 
-    public void ChangeDuration(TimeSpan newDuration)
+    public Result ChangeDuration(TimeSpan newDuration)
     {
-        if (newDuration <= TimeSpan.FromMinutes(MIN_DURATION_MINUTES))
-            throw new BusinessException($"Минимальная длительность услуги - {MIN_DURATION_MINUTES} минут.");
+        if (newDuration < TimeSpan.FromMinutes(MIN_DURATION_MINUTES))
+            return OfferingErrors.SmallDuration;
         Duration = newDuration;
+        return Result.Success;
     }
 
-    public void ChangeDescription(string newDescription)
+    public Result ChangeDescription(string newDescription)
     {
         if (string.IsNullOrWhiteSpace(newDescription))
-            throw new BusinessException("Описание не должно быть пустым.");
+            return OfferingErrors.EmptyDescription;
         Description = newDescription;
+        return Result.Success;
     }
 
     public void ChangePrice(Money newPrice) => Price = newPrice;

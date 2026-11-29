@@ -1,5 +1,7 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Offerings;
 using Domain.ValueObjects;
+using Features.Extensions;
 using FluentValidation;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
@@ -18,16 +20,8 @@ public static class Endpoint
     {
         var validationResult = await validator.ValidateAsync(request, token);
         if (!validationResult.IsValid)
-        {
-            var errors = validationResult.Errors
-                .GroupBy(e => e.PropertyName)
-                .ToDictionary(
-                    g => g.Key,
-                    g => g.Select(e => e.ErrorMessage).ToArray()
-                );
-            return Results.ValidationProblem(errors);
-        }
-
+            return Results.ValidationProblem(validationResult.ToDictionary());
+        
         if (await db.Offerings.AnyAsync(o => EF.Functions.ILike(o.Title, request.Title) && o.IsActive, token))
             return Results.Problem(
                 statusCode: StatusCodes.Status409Conflict,
@@ -35,8 +29,10 @@ public static class Endpoint
                 detail: "Услуга с таким названием уже существует."
             );
 
-        var offering = Offering.Create(Money.FromDecimal(request.Price), request.Title, request.Description,
+        var result = Offering.Create(Money.FromDecimal(request.Price), request.Title, request.Description,
             request.Duration, request.Category);
+        if (result.IsFailure) return result.ToProblemDetails();
+        var offering = result.Value!;
         db.Offerings.Add(offering);
         await db.SaveChangesAsync(token);
         var response = new CreateOfferingResponse(offering.Id, offering.Title, offering.Description, offering.Price,

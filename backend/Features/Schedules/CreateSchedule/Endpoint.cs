@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Schedules;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

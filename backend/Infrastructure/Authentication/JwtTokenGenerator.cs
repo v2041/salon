@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using Domain.Entities;
+using Domain.Entities.Users;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 

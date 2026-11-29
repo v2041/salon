@@ -1,4 +1,5 @@
 using Domain.Entities;
+using Domain.Entities.Users;
 using Domain.ValueObjects;
 
 namespace Domain.Services;

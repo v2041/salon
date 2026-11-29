@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using Domain.Entities;
+using Domain.Entities.Appointments;
 using FluentValidation;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;

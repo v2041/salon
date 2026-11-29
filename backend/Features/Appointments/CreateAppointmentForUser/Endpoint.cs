@@ -1,4 +1,5 @@
 using Domain.Entities;
+using Domain.Entities.Users;
 using Domain.Exceptions;
 using Domain.Services;
 using Domain.ValueObjects;

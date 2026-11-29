@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Appointments;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

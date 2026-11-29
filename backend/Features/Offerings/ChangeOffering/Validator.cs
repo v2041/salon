@@ -1,4 +1,5 @@
 using Domain.Entities;
+using Domain.Entities.Offerings;
 using FluentValidation;
 
 namespace Features.Offerings.ChangeOffering;
